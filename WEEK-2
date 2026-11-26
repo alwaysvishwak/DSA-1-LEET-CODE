@@ -1,0 +1,245 @@
+1.LC 50.Pow(x, n)
+CODE-
+class Solution {
+    public double myPow(double x, int n) {
+        return Math.pow(x, n);
+    }
+}
+2.LC 509.Fibonacci Number
+CODE-
+class Solution {
+    public int fib(int n) {
+        if (n < 2) return n;
+        int prev = 0, curr = 1;
+        for (int i = 2; i <= n; i++) {
+            int next = prev + curr;
+            prev = curr;
+            curr = next;
+        }
+        return curr;
+    }
+}
+3.LC 70.Climbing Stairs
+CODE-
+class Solution {
+    public int climbStairs(int n) {
+        if (n<=2) return n;
+        int prev=1,curr=2;
+        for (int i=3;i<=n;i++) {
+            int next = prev + curr;
+            prev=curr;
+            curr=next;
+        }
+        return curr;
+        
+    }
+}
+4.LC 231.Power of Two
+CODE-
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        return n>0 && (n & (n-1))==0;
+        
+    }
+}
+5.LC 191.Number of 1 Bits
+CODE-
+class Solution {
+    public int hammingWeight(int n) {
+        int count=0;
+        while (n!=0) {
+            n &=(n-1);
+            count++;
+        }
+        return count;
+        
+    }
+}
+6.LC 1929.Concatenation of Array
+CODE-
+class Solution {
+    public int[] getConcatenation(int[] nums) {
+        int n=nums.length;
+        int[] ans=new int[2*n];
+        for (int i=0;i<n;i++) {
+            ans[i]=nums[i];
+            ans[i + n]=nums[i];
+        }
+        return ans;
+        
+    }
+}
+7.LC 172.Factorial Trailing Zeroes
+CODE-
+class Solution {
+    public int trailingZeroes(int n) {
+        int count=0;
+        while (n>0) {
+            n/=5;
+            count += n;
+        }
+        return count;
+        
+    }
+}
+8.LC 326.Power of Three
+CODE-
+class Solution {
+    public boolean isPowerOfThree(int n) {
+        if (n <= 0) return false;
+        while (n % 3 == 0) n /= 3;
+        return n == 1;
+    }
+}
+9.LC 338.Counting Bits
+CODE-
+class Solution {
+    public int[] countBits(int n) {
+        int[] ans = new int[n + 1];
+        for (int i = 1; i <= n; i++) {
+            ans[i] = ans[i >> 1] + (i & 1);
+        }
+        return ans;
+    }
+}
+10.LC 1137.N-th Tribonacci Number
+CODE-
+class Solution {
+    public int tribonacci(int n) {
+        if (n==0) return 0;
+        if (n<=2) return 1;
+        int a=0,b=1,c=1;
+        for (int i=3;i<=n;i++) {
+            int next =a+b+c;
+            a=b;
+            b=c;
+            c=next;
+        }
+        return c;
+
+        
+    }
+}
+11.LC 461.Hamming Distance
+CODE-
+class Solution {
+    public int hammingDistance(int x, int y) {
+        int diff = x^y;
+        int count=0;
+        while (diff!=0) {
+            diff &= (diff - 1);
+            count++;
+        }
+        return count;
+        
+    }
+}
+12.LC 29.Divide Two Integers
+CODE-
+class Solution {
+    public int divide(int dividend, int divisor) {
+        if (dividend == Integer.MIN_VALUE && divisor == -1) return Integer.MAX_VALUE;
+
+        boolean negative = (dividend < 0) != (divisor < 0);
+        long a = Math.abs((long) dividend);
+        long b = Math.abs((long) divisor);
+
+        long quotient = 0;
+        while (a >= b) {
+            long temp = b, multiple = 1;
+            while (a >= (temp << 1)) {
+                temp <<= 1;
+                multiple <<= 1;
+            }
+            a -= temp;
+            quotient += multiple;
+        }
+        return (int) (negative ? -quotient : quotient);
+    }
+}
+13.LC 372.Super Pow
+CODE-
+class Solution {
+    private static final int MOD = 1337;
+
+    public int superPow(int a, int[] b) {
+        a %= MOD;
+        int result = 1;
+        for (int digit : b) {
+            result = pow(result, 10) * pow(a, digit) % MOD;
+        }
+        return result;
+    }
+
+    // fast modular exponentiation
+    private int pow(int base, int exp) {
+        base %= MOD;
+        int res = 1;
+        while (exp > 0) {
+            if ((exp & 1) == 1) res = res * base % MOD;
+            base = base * base % MOD;
+            exp >>= 1;
+        }
+        return res;
+    }
+}
+14.LC 2550.Count Collisions of Monkeys on a Polygon
+CODE-
+class Solution {
+    private static final int MOD = 1_000_000_007;
+
+    public int monkeyMove(int n) {
+        long result = 1, base = 2;
+        int exp = n;
+        while (exp > 0) {
+            if ((exp & 1) == 1) result = result * base % MOD;
+            base = base * base % MOD;
+            exp >>= 1;
+        }
+        return (int) ((result - 2 + MOD) % MOD);
+    }
+}
+15.LC 233.Number of Digit One
+CODE-
+class Solution {
+    public int countDigitOne(int n) {
+        long count = 0;
+        for (long p = 1; p <= n; p *= 10) {
+            long high = n / (p * 10);
+            long cur = (n / p) % 10;
+            long low = n % p;
+            if (cur == 0) count += high * p;
+            else if (cur == 1) count += high * p + low + 1;
+            else count += (high + 1) * p;
+        }
+        return (int) count;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
